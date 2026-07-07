@@ -1,0 +1,23 @@
+maia3-policy-uci
+================
+
+This program is licensed under the GNU Affero General Public License v3.0 or
+later (AGPL-3.0-or-later). See ./LICENSE.
+
+It is a derivative work of:
+
+  Maia-3 (CSSLab) — https://github.com/CSSLab/maia3
+  Licensed AGPL-3.0. Pinned commit: 1e13597c42d4858b7cfd7cfdae01e297263364b2
+
+What it adds over `maia3-uci`
+-----------------------------
+On each UCI `go`, it prints the full human-move policy distribution as lines:
+
+  info string <uci> policy <percent>
+
+The stock `maia3-uci` emits only WDL on its info lines and caps candidates at
+MultiPV (<= 20), so it cannot report the policy of an arbitrary move. Everything
+else (model loading, tokenization, Elo conditioning, move mapping) is reused
+unchanged from `maia3`.
+
+This is engineering documentation, not legal advice.
